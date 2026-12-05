@@ -5,6 +5,8 @@ if (!uri) {
   throw new Error("MONGODB_URI is not set");
 }
 
+const connectionString: string = uri;
+
 let cached: { client: MongoClient; db: Db } | null = null;
 
 export async function getDb(): Promise<Db> {
