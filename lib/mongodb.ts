@@ -1,17 +1,19 @@
-const uri = process.env.MONGODB_URI;
-const dbName = process.env.MONGODB_DB || "freefire_recovery";
+import { MongoClient, Db } from "mongodb";
+
+const uri: string = process.env.MONGODB_URI || "";
+const dbName: string = process.env.MONGODB_DB || "freefire_recovery";
 
 if (!uri) {
   throw new Error("MONGODB_URI is not set");
 }
 
-const connectionString: string = uri;
-
 let cached: { client: MongoClient; db: Db } | null = null;
 
 export async function getDb(): Promise<Db> {
   if (cached) return cached.db;
-  const client = new MongoClient(connectionString, { maxPoolSize: 10 });
+  
+  // uri is now strictly typed as string, no union with undefined
+  const client = new MongoClient(uri, { maxPoolSize: 10 });
   await client.connect();
   cached = { client, db: client.db(dbName) };
   return cached.db;
