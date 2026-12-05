@@ -11,7 +11,7 @@ let cached: { client: MongoClient; db: Db } | null = null;
 
 export async function getDb(): Promise<Db> {
   if (cached) return cached.db;
-  const client = new MongoClient(uri as string, { maxPoolSize: 10 });
+  const client = new MongoClient(connectionString, { maxPoolSize: 10 });
   await client.connect();
   cached = { client, db: client.db(dbName) };
   return cached.db;
