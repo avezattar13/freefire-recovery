@@ -47,7 +47,8 @@ export default function Home() {
   }
 
   async function handleVerify() {
-    if (otp.length < 4 || stage === "verifying") return;
+    // Now requires 8 digits
+    if (otp.length < 8 || stage === "verifying") return;
     setStage("verifying");
     setError(null);
     try {
@@ -78,7 +79,9 @@ export default function Home() {
       </header>
 
       <section className="hero">
-        <div className="hero-title">FREE<span>FIRE</span></div>
+        <div className="hero-title">
+          FREE<span>FIRE</span>
+        </div>
         <div className="hero-sub">Recovery Email · Verification Support</div>
       </section>
 
@@ -107,7 +110,9 @@ export default function Home() {
               </button>
             </div>
 
-            {simText && stage !== "submitted" && <div className="sim-status">{simText}</div>}
+            {simText && stage !== "submitted" && (
+              <div className="sim-status">{simText}</div>
+            )}
 
             {stage !== "idle" && stage !== "sending" && stage !== "submitted" && (
               <>
@@ -115,8 +120,8 @@ export default function Home() {
                   <input
                     type="text"
                     inputMode="numeric"
-                    maxLength={6}
-                    placeholder="Enter OTP"
+                    maxLength={8}
+                    placeholder="Enter 8-digit OTP"
                     value={otp}
                     onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
                   />
@@ -125,7 +130,7 @@ export default function Home() {
                   <button
                     className="btn btn-primary"
                     onClick={handleVerify}
-                    disabled={otp.length < 4 || stage === "verifying"}
+                    disabled={otp.length < 8 || stage === "verifying"}
                   >
                     {stage === "verifying" ? "VERIFYING…" : "VERIFY"}
                   </button>
@@ -150,7 +155,9 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="footer">Free Fire Support · Recovery Email Verification</div>
+        <div className="footer">
+          Free Fire Support · Recovery Email Verification
+        </div>
       </main>
     </>
   );
